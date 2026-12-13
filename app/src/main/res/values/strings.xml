@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NutriTrack</string>
+
+    <string name="home_title">Today</string>
+    <string name="home_add_food">Log food</string>
+    <string name="home_calories_summary">%1$d of %2$d kcal</string>
+    <string name="home_remaining_calories">%1$d kcal remaining</string>
+    <string name="home_macros_title">Macros</string>
+    <string name="home_protein">Protein</string>
+    <string name="home_carbs">Carbs</string>
+    <string name="home_fat">Fat</string>
+    <string name="home_macro_value">%1$d / %2$d g</string>
+    <string name="home_todays_log">Today\'s log</string>
+    <string name="home_empty_title">Nothing logged yet</string>
+    <string name="home_empty_body">Tap “Log food” to add your first item.</string>
+    <string name="home_delete_entry">Delete %1$s</string>
+    <string name="home_load_error">Couldn\'t load your log. Try reopening the app.</string>
+    <string name="home_entry_grams_calories">%1$d g · %2$d kcal</string>
+    <string name="home_entry_macros">P %1$d g · C %2$d g · F %3$d g</string>
+
+    <string name="loading">Loading…</string>
+    <string name="search_title">Find food</string>
+    <string name="search_placeholder">Search foods</string>
+    <string name="search_back">Back</string>
+    <string name="search_clear">Clear search</string>
+    <string name="search_hint">Type at least 2 characters to search Open Food Facts.</string>
+    <string name="search_empty">No foods found. Try a different search.</string>
+    <string name="search_error">Couldn\'t reach Open Food Facts. Check your connection and try again.</string>
+    <string name="search_per_100g">%1$d kcal / 100 g</string>
+    <string name="search_macros_per_100g">P %1$d g · C %2$d g · F %3$d g</string>
+    <string name="search_log_title">Log %1$s</string>
+    <string name="search_grams_label">Amount (grams)</string>
+    <string name="search_preview_calories">%1$d kcal</string>
+    <string name="search_log_confirm">Add to log</string>
+    <string name="search_logging">Adding…</string>
+    <string name="search_log_error">Couldn\'t add this food. Try again.</string>
+    <string name="dialog_cancel">Cancel</string>
+
+    <string name="macro_calories">Calories</string>
+
+    <string name="nav_today">Today</string>
+    <string name="nav_history">History</string>
+    <string name="history_title">History</string>
+    <string name="history_chart_caption">Last 7 days · Goal %1$d kcal</string>
+    <string name="history_day_description">%1$s, %2$d kcal</string>
+    <string name="history_day_empty_description">%1$s, no food logged</string>
+    <string name="history_today_prefix">Today · %1$s</string>
+    <string name="history_kcal">%1$d kcal</string>
+    <string name="history_over_target">%1$d kcal over goal</string>
+    <string name="history_under_target">%1$d kcal under goal</string>
+    <string name="history_on_target">Right on goal</string>
+    <string name="history_macros">P %1$d g · C %2$d g · F %3$d g</string>
+    <string name="history_note_title">Daily note</string>
+    <string name="history_note_placeholder">Add context for today</string>
+    <string name="history_note_save">Save</string>
+    <string name="history_note_saving">Saving…</string>
+    <string name="history_note_error">Couldn\'t save your note. Try again.</string>
+    <string name="history_note_empty_past">No note for this day.</string>
+    <string name="history_error">Couldn\'t load your history. Try reopening the app.</string>
+    <string name="history_empty_week">No food logged in the last 7 days.</string>
+</resources>
