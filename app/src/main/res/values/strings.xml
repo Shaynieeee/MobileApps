@@ -59,4 +59,45 @@
     <string name="history_note_empty_past">No note for this day.</string>
     <string name="history_error">Couldn\'t load your history. Try reopening the app.</string>
     <string name="history_empty_week">No food logged in the last 7 days.</string>
+
+    <string name="home_kicker">FITNESS DASHBOARD</string>
+    <string name="home_dashboard_title">Move today</string>
+    <string name="home_intake_title">Today\'s intake</string>
+    <string name="home_dashboard_load_error">Couldn\'t load your dashboard. Try reopening the app.</string>
+
+    <string name="dashboard_weekly_title">This week</string>
+    <string name="dashboard_weekly_caption">Last 7 days</string>
+    <string name="dashboard_weekly_active_days">Active days</string>
+    <string name="dashboard_weekly_minutes">Active min</string>
+    <string name="dashboard_weekly_burned">kcal burned</string>
+    <string name="dashboard_weekly_chart_description">Daily calories burned over the last seven days</string>
+
+    <string name="dashboard_burn_today">TODAY</string>
+    <string name="dashboard_burn_title">Calories burned</string>
+    <string name="dashboard_burn_goal_value">%1$d / %2$d kcal</string>
+    <string name="dashboard_burn_remaining">%1$d kcal to go</string>
+    <string name="dashboard_burn_goal_met">Goal smashed! Keep it up</string>
+    <string name="dashboard_burn_unit">kcal</string>
+    <string name="dashboard_burn_description">%1$d of %2$d kcal burned</string>
+
+    <string name="dashboard_activity_title">Today\'s activity</string>
+    <string name="dashboard_add_activity">Add activity</string>
+    <string name="dashboard_activity_empty_title">No activity yet</string>
+    <string name="dashboard_activity_empty_body">Log a workout or a walk to get moving today.</string>
+    <string name="dashboard_activity_delete">Delete %1$s</string>
+    <string name="dashboard_activity_summary">%1$d min · %2$d kcal</string>
+
+    <string name="activity_dialog_title">Log activity</string>
+    <string name="activity_name_label">Activity name</string>
+    <string name="activity_name_placeholder">e.g. Running</string>
+    <string name="activity_preset_running">Running</string>
+    <string name="activity_preset_walking">Walking</string>
+    <string name="activity_preset_cycling">Cycling</string>
+    <string name="activity_preset_strength">Strength</string>
+    <string name="activity_preset_yoga">Yoga</string>
+    <string name="activity_duration_label">Duration (minutes)</string>
+    <string name="activity_calories_label">Calories burned (kcal)</string>
+    <string name="activity_save">Save activity</string>
+    <string name="activity_saving">Saving…</string>
+    <string name="activity_error">Couldn\'t save this activity. Try again.</string>
 </resources>

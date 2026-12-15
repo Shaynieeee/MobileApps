@@ -6,14 +6,18 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
@@ -85,34 +89,52 @@ private fun NutriTrackBottomBar(
     val onHome = currentDestination?.hierarchy?.any { it.hasRoute<HomeRoute>() } == true
     val onHistory = currentDestination?.hierarchy?.any { it.hasRoute<HistoryRoute>() } == true
 
-    NavigationBar {
-        NavigationBarItem(
-            selected = onHome,
-            onClick = {
-                navController.navigate(HomeRoute) {
-                    popUpTo(navController.graph.findStartDestination().id) {
-                        saveState = true
+    val itemColors = NavigationBarItemDefaults.colors(
+        selectedIconColor = MaterialTheme.colorScheme.primary,
+        selectedTextColor = MaterialTheme.colorScheme.primary,
+        indicatorColor = MaterialTheme.colorScheme.primaryContainer,
+        unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+        unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceContainerLowest,
+        shadowElevation = 12.dp,
+    ) {
+        NavigationBar(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+            tonalElevation = 0.dp,
+        ) {
+            NavigationBarItem(
+                selected = onHome,
+                onClick = {
+                    navController.navigate(HomeRoute) {
+                        popUpTo(navController.graph.findStartDestination().id) {
+                            saveState = true
+                        }
+                        launchSingleTop = true
+                        restoreState = true
                     }
-                    launchSingleTop = true
-                    restoreState = true
-                }
-            },
-            icon = { Icon(Icons.Filled.Home, contentDescription = null) },
-            label = { Text(stringResource(R.string.nav_today)) },
-        )
-        NavigationBarItem(
-            selected = onHistory,
-            onClick = {
-                navController.navigate(HistoryRoute) {
-                    popUpTo(navController.graph.findStartDestination().id) {
-                        saveState = true
+                },
+                icon = { Icon(Icons.Filled.Home, contentDescription = null) },
+                label = { Text(stringResource(R.string.nav_today)) },
+                colors = itemColors,
+            )
+            NavigationBarItem(
+                selected = onHistory,
+                onClick = {
+                    navController.navigate(HistoryRoute) {
+                        popUpTo(navController.graph.findStartDestination().id) {
+                            saveState = true
+                        }
+                        launchSingleTop = true
+                        restoreState = true
                     }
-                    launchSingleTop = true
-                    restoreState = true
-                }
-            },
-            icon = { Icon(Icons.Filled.DateRange, contentDescription = null) },
-            label = { Text(stringResource(R.string.nav_history)) },
-        )
+                },
+                icon = { Icon(Icons.Filled.DateRange, contentDescription = null) },
+                label = { Text(stringResource(R.string.nav_history)) },
+                colors = itemColors,
+            )
+        }
     }
 }

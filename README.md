@@ -7,7 +7,7 @@ logged locally with Room, and summarised for the current day.
 ## Status
 
 This repository contains a complete, runnable scaffold. It builds successfully
-with `./gradlew assembleDebug`, and all 14 unit tests pass (`./gradlew test`).
+with `./gradlew assembleDebug`, and all 41 unit tests pass (`./gradlew test`).
 The debug APK is produced at `app/build/outputs/apk/debug/app-debug.apk` (a copy
 is kept at `NutriTrack-debug.apk` in the project root).
 
@@ -42,13 +42,24 @@ APK is debug-signed, so it installs over USB/ADB or by sideloading, not from Pla
 
 ## Features
 
-- **Today screen** — daily calorie summary, protein/carbs/fat progress, and the
-  day's logged entries with delete actions.
+- **Fitness dashboard (Home)** — compact weekly activity summary at the top
+  (active days, active minutes, calories burned, seven-day sparkline), a
+  calories-burned tracker with a circular progress ring against a 500 kcal daily
+  goal, and today's activity list with add/delete actions.
+- **Activity logging** — save a workout or walk with name, duration in minutes,
+  and calories burned; stored locally and usable offline.
+- **Today diary** — daily food summary, protein/carbs/fat progress, and the
+  day's logged entries with delete actions, shown below the dashboard.
+- **History** — seven-day calorie chart with target line, day summary, and
+  today's editable daily note; past notes stay read-only.
 - **Food search** — debounced Open Food Facts search, with per-100 g nutrition.
 - **Portion logging** — pick a food, enter grams, see the scaled calories and
   macros, then add it to today's diary.
-- **Local persistence** — Room database, reactive `Flow` queries, no account.
-- **Material 3** — dynamic color on Android 12+, light/dark fallback palettes.
+- **Local persistence** — Room database (schema v3 with migrations), reactive
+  `Flow` queries, no account.
+- **Modern fitness theme** — fixed light palette with soft cream background,
+  white rounded cards with soft shadows, coral primary accents, electric-blue
+  charts and emphasis, and clean sans-serif typography.
 - **Architecture** — MVVM with unidirectional data flow, Hilt, StateFlow.
 
 ## Project structure
@@ -56,16 +67,18 @@ APK is debug-signed, so it installs over USB/ADB or by sideloading, not from Pla
 ```text
 app/src/main/java/com/example/nutritrack/
 ├── data/
-│   ├── local/           Room entity, DAO, database
+│   ├── local/           Room entities, DAOs, database + migrations
 │   ├── remote/          Open Food Facts API, DTOs, mapper
-│   └── repository/      FoodRepository + implementation
-├── di/                  Hilt modules (database, network, repository)
-├── domain/              Models, totals math
+│   └── repository/      FoodRepository and ActivityRepository + implementations
+├── di/                  Hilt modules (database, network, repository, time)
+├── domain/              Models, totals math, activity gap filling
 └── ui/
-    ├── home/            Today screen, ViewModel, summary, entry rows
+    ├── home/            Fitness dashboard, ViewModel, weekly summary, burn ring,
+    │                    activity rows/dialog, food summary, entry rows
+    ├── history/         Seven-day History, chart, day summary, daily note
     ├── search/          Search screen, ViewModel, result row, log dialog
     ├── navigation/      Type-safe routes
-    └── theme/           Material 3 theme, typography, spacing
+    └── theme/           Fixed light theme, colors, typography, spacing
 ```
 
 ## Data flow
@@ -80,8 +93,14 @@ collects the `StateFlow` with `collectAsStateWithLifecycle()`.
 
 - **Package name** — `com.example.nutritrack` and the application ID are
   placeholders. Rename them before publishing to a store.
-- **Goals** — `NutritionGoals` currently defaults to 2,000 kcal / 150 g protein /
-  250 g carbs / 70 g fat. Make these editable and persist them (DataStore) next.
+- **Goals** — `NutritionGoals` defaults to 2,000 kcal / 150 g protein /
+  250 g carbs / 70 g fat, and `ActivityGoals` defaults to a 500 kcal daily burn
+  goal. Make these editable and persist them (DataStore) next.
+- **Activities** — logged activities are stored in the `activities` table
+  (Room schema v3, `MIGRATION_2_3`) with a name, duration, calories burned, and
+  timestamp; the dashboard aggregates today and the last seven days from them.
+- **Theme** — the app intentionally uses a fixed light fitness theme (cream,
+  coral, electric blue) instead of Material You dynamic color or dark mode.
 - **Open Food Facts** — search uses the free
   [Search-a-licious API](https://search.openfoodfacts.org/) at
   `search.openfoodfacts.org`; no key is required. The legacy `/cgi/search.pl`
@@ -103,10 +122,12 @@ collects the `StateFlow` with `collectAsStateWithLifecycle()`.
 ./gradlew test
 ```
 
-Included unit tests cover nutrition totals, the Open Food Facts mapper, and the
-search ViewModel (debounce, query length, and logging) using coroutines test and
-Turbine with a fake repository. Good next additions: Room DAO tests and Compose UI
-tests for the home and search screens.
+Included unit tests cover nutrition totals, Open Food Facts mapping, search
+ViewModel behavior, seven-day calorie and activity gap filling, chart scaling,
+History state, dashboard state math, and the Home/History ViewModels using
+coroutines test and Turbine with fake repositories. Good next additions: Room
+DAO/migration tests and Compose UI tests for the dashboard, history, and search
+screens.
 
 ## Next steps
 

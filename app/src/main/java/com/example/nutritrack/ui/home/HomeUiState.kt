@@ -1,6 +1,9 @@
 package com.example.nutritrack.ui.home
 
 import androidx.compose.runtime.Immutable
+import com.example.nutritrack.domain.model.Activity
+import com.example.nutritrack.domain.model.ActivityGoals
+import com.example.nutritrack.domain.model.DailyActivityTotal
 import com.example.nutritrack.domain.model.FoodEntry
 import com.example.nutritrack.domain.model.NutritionGoals
 import com.example.nutritrack.domain.model.NutritionTotals
@@ -13,6 +16,11 @@ data class HomeUiState(
     val totals: NutritionTotals = NutritionTotals(),
     val goals: NutritionGoals = NutritionGoals(),
     val hasError: Boolean = false,
+    val activities: List<Activity> = emptyList(),
+    val weekDays: List<DailyActivityTotal> = emptyList(),
+    val activityGoals: ActivityGoals = ActivityGoals(),
+    val isSavingActivity: Boolean = false,
+    val hasActivityError: Boolean = false,
 ) {
     val remainingCalories: Int
         get() = (goals.calories - totals.calories).roundToInt().coerceAtLeast(0)
@@ -28,6 +36,36 @@ data class HomeUiState(
 
     val fatProgress: Float
         get() = totals.fat.progressAgainst(goals.fatGrams)
+
+    val burnedToday: Int
+        get() = activities.sumOf { it.caloriesBurned }
+
+    val activeMinutesToday: Int
+        get() = activities.sumOf { it.durationMinutes }
+
+    val burnGoal: Int
+        get() = activityGoals.dailyCaloriesBurned
+
+    val burnProgress: Float
+        get() = if (burnGoal <= 0) 0f else (burnedToday.toFloat() / burnGoal).coerceIn(0f, 1f)
+
+    val burnedRemaining: Int
+        get() = (burnGoal - burnedToday).coerceAtLeast(0)
+
+    val burnGoalMet: Boolean
+        get() = burnGoal > 0 && burnedToday >= burnGoal
+
+    val weeklyActiveDays: Int
+        get() = weekDays.count { it.isActive }
+
+    val weeklyMinutes: Int
+        get() = weekDays.sumOf { it.minutes }
+
+    val weeklyBurned: Int
+        get() = weekDays.sumOf { it.caloriesBurned }
+
+    val weeklyMaxBurned: Int
+        get() = weekDays.maxOfOrNull { it.caloriesBurned } ?: 0
 }
 
 private fun Double.progressAgainst(goal: Int): Float =

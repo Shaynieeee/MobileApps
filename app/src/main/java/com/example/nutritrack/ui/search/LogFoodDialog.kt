@@ -39,6 +39,8 @@ fun LogFoodDialog(
     AlertDialog(
         modifier = modifier,
         onDismissRequest = onDismiss,
+        shape = MaterialTheme.shapes.extraLarge,
+        containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
         title = { Text(stringResource(R.string.search_log_title, food.name)) },
         text = {
             Column {

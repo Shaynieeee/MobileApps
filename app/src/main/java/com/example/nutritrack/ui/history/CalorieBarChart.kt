@@ -62,11 +62,12 @@ fun CalorieBarChart(
     val shortDayFormatter = remember(locale) { DateTimeFormatter.ofPattern("EEE", locale) }
     val fullDayFormatter = remember(locale) { DateTimeFormatter.ofPattern("EEEE, MMM d", locale) }
     val scaleMax = chartMaxCalories(days, targetCalories)
-    val barColor = MaterialTheme.colorScheme.primary
-    val mutedBarColor = barColor.copy(alpha = 0.35f)
-    val disabledColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.10f)
-    val targetColor = MaterialTheme.colorScheme.outline
-    val shape = RoundedCornerShape(8.dp)
+    val barColor = MaterialTheme.colorScheme.secondary
+    val mutedBarColor = barColor.copy(alpha = 0.32f)
+    val disabledColor = MaterialTheme.colorScheme.surfaceVariant
+    val targetColor = MaterialTheme.colorScheme.primary
+    val selectedColor = MaterialTheme.colorScheme.primary
+    val shape = RoundedCornerShape(12.dp)
 
     Column(modifier = modifier) {
         Text(
@@ -120,7 +121,7 @@ fun CalorieBarChart(
                             .background(if (enabled) Color.Transparent else disabledColor)
                             .then(
                                 if (isSelected) {
-                                    Modifier.border(2.dp, barColor, shape)
+                                    Modifier.border(2.dp, selectedColor, shape)
                                 } else {
                                     Modifier
                                 },
@@ -139,7 +140,7 @@ fun CalorieBarChart(
                                     color = if (isSelected) barColor else mutedBarColor,
                                     topLeft = Offset(inset, size.height - barHeight),
                                     size = Size(size.width - inset * 2, barHeight),
-                                    cornerRadius = CornerRadius(4.dp.toPx()),
+                                    cornerRadius = CornerRadius(6.dp.toPx()),
                                 )
                             }
                         }
@@ -159,7 +160,7 @@ fun CalorieBarChart(
                     modifier = Modifier.weight(1f),
                     style = MaterialTheme.typography.labelSmall,
                     color = if (day.date == selectedDate) {
-                        MaterialTheme.colorScheme.onSurface
+                        selectedColor
                     } else {
                         MaterialTheme.colorScheme.onSurfaceVariant
                     },
